@@ -1,0 +1,5 @@
+# Local tooling and generated previews
+.impeccable/
+tmp-*.png
+.DS_Store
+Thumbs.db
