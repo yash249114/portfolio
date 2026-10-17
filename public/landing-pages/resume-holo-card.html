@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#050404">
-<title>Royal Gold Resume Card | Yashwanth</title>
+<title>Interactive Resume Card | Sana Yaswanth Raj Mouli</title>
 <style>
 
 @font-face{font-family:"EB Garamond";src:url(https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/ba8f55151ebbf340c5b85819648be30f8a4163bb5189a93d12d1a13b263ed877.woff2) format("woff2");font-weight:400 800;font-display:swap}
@@ -48,15 +48,22 @@ body.ready .hint.gone{opacity:0;transition-delay:0s;transition-duration:.9s}
 </style>
 <script type="importmap">{"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
 <style>.mark,.hint{display:none!important}.resume-card-accessible{position:fixed;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.resume-card-accessible button{position:absolute}</style>
+<style>
+.resume-controls{position:fixed;z-index:4;top:max(18px,env(safe-area-inset-top));left:max(18px,env(safe-area-inset-left));right:max(18px,env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.resume-controls a{pointer-events:auto;display:inline-flex;min-height:42px;align-items:center;gap:9px;padding:0 14px;border:1px solid rgba(200,180,143,.44);background:rgba(5,4,4,.72);backdrop-filter:blur(12px);color:#e5d2ae;text-decoration:none;font:500 11px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;transition:background .2s,border-color .2s}
+.resume-controls a:hover{border-color:#d3a15f;background:rgba(89,44,17,.55)}
+@media(max-width:520px){.resume-controls a{min-height:40px;padding:0 10px;font-size:10px;letter-spacing:.06em}}
+</style>
 </head>
 <body>
-<div id="scene" role="img" aria-label="Interactive three-dimensional royal gold resume card. Drag to rotate, double-click or press F to flip; click either button on the reverse."></div>
+<div id="scene" role="img" aria-label="Interactive three-dimensional gold resume card. Drag to rotate, double-click or press F to flip and read the resume."></div>
+<nav class="resume-controls" aria-label="Resume navigation"><a id="resume-return" href="../../index.html">← Portfolio</a><a id="resume-download" href="../../downloads/Sana_Yaswanth_Raj_Mouli_all_resume.pdf" download>Download résumé ↓</a></nav>
 
 
 <div id="loading" role="progressbar" aria-label="Loading resume card" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
   <div class="ld">
     <div class="ld-ember" aria-hidden="true"><b></b><i></i><i></i><i></i><i></i></div>
-    <p class="ld-title">Yaswanth · Resume</p>
+    <p class="ld-title">Sana Yaswanth · Resume</p>
     <div class="ld-bar" aria-hidden="true"><span id="ld-fill"></span></div>
     <p class="ld-row" aria-hidden="true"><span id="ld-stage">Charging up</span><span id="ld-pct">0%</span></p>
   </div>
@@ -2101,16 +2108,64 @@ async function buildEnvironment(scene2, { anisotropy = 8, card = false } = {}) {
       const s = 10 + rr() * 90;
       c.fillRect(rr() * 1024, rr() * 1490, s, s * 0.4);
     }
-    c.fillStyle = "rgba(236,232,222,0.62)";
-    c.textAlign = "center";
-    c.font = '600 46px "Cormorant Garamond", "Times New Roman", serif';
-    c.fillText("The Blade of the Oath", 512, 150);
     c.textAlign = "left";
-    c.font = '36px "Cormorant Garamond", "Times New Roman", serif';
-    const lines1 = ["When the old kings fell, one blade was driven", "into this font and left to hold the oath of the", "city. The roots of the ashen tree grew around", "it, and its light has not gone out since."];
-    const lines2 = ["Those who kneel here are asked to leave a", "candle burning, so that the vigil is never", "kept alone. Do not draw the sword.", "        \u2014 erected in the year of the long night"];
-    lines1.forEach((l, i) => c.fillText(l, 80, 250 + i * 52));
-    lines2.forEach((l, i) => c.fillText(l, 80, 490 + i * 52));
+    const gold = "#d8b779", pale = "#eee5d2", soft = "#b8afa0";
+    let resumeY = 92;
+    const rule = () => { c.fillStyle = "rgba(216,183,121,.34)"; c.fillRect(72, resumeY, 880, 2); resumeY += 28; };
+    const heading = (label) => {
+      resumeY += 3; c.font = '600 22px "Cormorant Garamond", "Times New Roman", serif';
+      c.fillStyle = gold; c.fillText(label.toUpperCase(), 76, resumeY); resumeY += 28;
+    };
+    const wrap = (text, x, size = 20, color = pale, line = 27, maxWidth = 870, weight = 400) => {
+      c.font = `${weight} ${size}px "Cormorant Garamond", "Times New Roman", serif`; c.fillStyle = color;
+      const words = text.split(/\s+/); let row = "";
+      for (const word of words) {
+        const test = row ? row + " " + word : word;
+        if (row && c.measureText(test).width > maxWidth) { c.fillText(row, x, resumeY); resumeY += line; row = word; }
+        else row = test;
+      }
+      if (row) { c.fillText(row, x, resumeY); resumeY += line; }
+    };
+    const bullet = (text) => { c.fillStyle = gold; c.beginPath(); c.arc(83, resumeY - 7, 3.4, 0, Math.PI * 2); c.fill(); wrap(text, 99, 19, pale, 25, 835); };
+    const project = (name, period, stack, description) => {
+      wrap(`${name}  ·  ${period}`, 76, 22, gold, 27, 870, 600);
+      wrap(stack, 76, 18, soft, 23, 870, 500);
+      wrap(description, 76, 19, pale, 25, 870, 400);
+      resumeY += 4;
+    };
+    c.textAlign = "center";
+    c.font = '600 42px "Cormorant Garamond", "Times New Roman", serif'; c.fillStyle = pale;
+    c.fillText("SANA YASWANTH RAJ MOULI", 512, resumeY); resumeY += 36;
+    c.font = '500 22px "Cormorant Garamond", "Times New Roman", serif'; c.fillStyle = gold;
+    c.fillText("SOFTWARE ENGINEER  ·  AI & BACKEND", 512, resumeY); resumeY += 31;
+    c.font = '400 17px "Cormorant Garamond", "Times New Roman", serif'; c.fillStyle = soft;
+    c.fillText("Kakinada, India  ·  Open to relocate  ·  +91 6304464177", 512, resumeY); resumeY += 25;
+    c.fillText("yaswanthrajmouli14@gmail.com  ·  linkedin.com/in/yaswanthrajmouli  ·  github.com/yash249114", 512, resumeY); resumeY += 22;
+    c.textAlign = "left"; rule();
+    heading("Profile");
+    wrap("Software engineer with 18+ months of startup experience in Next.js, TypeScript and Prisma-backed APIs. Built and deployed AI and backend systems end to end: a Go/FastAPI cash-flow platform (118x faster forecasts), an open-source multi-model coding agent (315/315 tests passing) and a real-time AI assessment platform. AWS Certified Cloud Practitioner.", 76, 19, pale, 25, 870);
+    heading("Skills");
+    wrap("Languages  Python · TypeScript/JavaScript · Go · SQL", 76, 18, pale, 23, 870);
+    wrap("Backend & Data  FastAPI · Gin · Node.js · Prisma · REST · PostgreSQL · MongoDB · Redis · WebSockets", 76, 18, pale, 23, 870);
+    wrap("Frontend  React · Next.js · Vite · Tailwind CSS · HTML/CSS", 76, 18, pale, 23, 870);
+    wrap("AI / LLM  ML classification · LLM integration · AI agents · model routing · OpenRouter · Ollama · Gemini · Groq · OpenAI APIs", 76, 18, pale, 23, 870);
+    wrap("Tools & Cloud  Git · Docker · Docker Compose · Vitest · GitHub Actions · Linux · AWS · Vercel · Render · MongoDB Atlas", 76, 18, pale, 23, 870);
+    heading("Work Experience");
+    wrap("Core Engineering Team Member · CraftoryHub (Startup)  |  Apr 2025 – Present", 76, 21, gold, 26, 870, 600);
+    bullet("Ship production features across the Next.js and TypeScript application, working on frontend and server code.");
+    bullet("Implement Prisma-backed APIs and database workflows connecting the frontend to persistent data.");
+    bullet("Own deployments: configure environments, diagnose build failures and test releases.");
+    heading("Selected Projects");
+    project("FinFlow · AI Financial Intelligence Platform", "Jan 2026 – Present", "Go · Gin · FastAPI · Next.js · PostgreSQL · Redis · Docker", "Categorizes bank transactions and forecasts spend using a Go API, Python ML service and Next.js frontend. Redis cut forecast latency from 3,700 ms to 31 ms (118x); all services run in Docker.");
+    project("Loom · Multi-Provider AI Coding Agent", "Apr 2026 – Present", "TypeScript · Node.js · Ink · OpenRouter · Ollama · Vite · Vitest", "Local-first terminal agent with task-based model routing, tools, session persistence and safety controls. Three-tier rate-limit fallback; open-source v0.1 shipped with 315/315 tests passing and zero TypeScript errors.");
+    project("Albus · AI-Assisted Code Assessment Platform", "Nov 2025 – Present", "Python · FastAPI · React · Vite · MongoDB · WebSockets · OpenRouter", "Automated LLM evaluation and immediate WebSocket feedback after submissions. Deployed across Render, Vercel and MongoDB Atlas.");
+    project("Indian Sign Language Translation · KL University Capstone", "Team of 4", "Python · Multilingual Translation · Piper · Kokoro · Semantic Video Search", "Contributed to a ten-stage sign-language translation pipeline spanning multilingual translation, speech synthesis and semantic video search; presented in IEEE style.");
+    heading("Education");
+    wrap("B.Tech · Artificial Intelligence & Data Science · KL University, Vijayawada  |  Jul 2024 – May 2027 · CGPA 9.4/10", 76, 19, pale, 25, 870);
+    wrap("Diploma · Mechanical Engineering · Aditya Engineering College  |  Oct 2021 – Apr 2024 · 87%", 76, 19, pale, 25, 870);
+    heading("Certifications & Achievements");
+    wrap("AWS Certified Cloud Practitioner · Jun 2026 – Jun 2028", 76, 19, pale, 25, 870);
+    wrap("LeetCode · 222+ problems solved · 1,350+ contest rating · 200 Days Badge 2026", 76, 19, pale, 25, 870);
     const t = new THREE5.CanvasTexture(cv);
     t.colorSpace = THREE5.SRGBColorSpace;
     t.anisotropy = anisotropy;
@@ -6926,6 +6981,61 @@ async function init() {
     await document.fonts.ready;
   } catch (e) {
   }
+  if (window.__RESUME_CARD__) {
+    const cv = document.createElement("canvas"); cv.width = 1600; cv.height = 2240;
+    const c = cv.getContext("2d");
+    c.fillStyle = "#0d0c0b"; c.fillRect(0, 0, cv.width, cv.height);
+    c.strokeStyle = "#987337"; c.lineWidth = 3; c.beginPath(); c.roundRect(40, 40, 1520, 2160, 42); c.stroke();
+    c.strokeStyle = "rgba(190,151,77,.48)"; c.lineWidth = 2; c.beginPath(); c.roundRect(61, 61, 1478, 2118, 35); c.stroke();
+    c.lineWidth = 4; c.strokeStyle = "#b18b45";
+    [[64,64,106,0,0,80],[1536,64,-106,0,0,80],[64,2176,106,0,0,-80],[1536,2176,-106,0,0,-80]].forEach(([x,y,dx,, ,dy])=>{c.beginPath();c.moveTo(x+dx,y);c.lineTo(x,y);c.lineTo(x,y+dy);c.stroke()});
+    const cream = "#eee5d2", gold = "#c9a24a", dim = "#b9b1a4", rule = "rgba(190,151,77,.53)";
+    let y = 134;
+    const hr = () => { c.strokeStyle=rule;c.lineWidth=2;c.beginPath();c.moveTo(100,y);c.lineTo(1500,y);c.stroke();y+=38; };
+    const wrap = (text,x,max,font,color,line=31) => {
+      c.font=font;c.fillStyle=color;let row="";
+      for(const word of text.split(/\s+/)){const next=row?row+" "+word:word;if(row&&c.measureText(next).width>max){c.fillText(row,x,y);y+=line;row=word}else row=next}
+      if(row){c.fillText(row,x,y);y+=line}
+    };
+    const section = label => { y+=8;c.font="700 29px Arial, sans-serif";c.fillStyle=gold;c.fillText(label.toUpperCase(),100,y);y+=43; };
+    const bullet = text => {c.fillStyle=gold;c.beginPath();c.arc(112,y-8,5,0,Math.PI*2);c.fill();wrap(text,132,1350,"400 23px Arial, sans-serif",cream,31)};
+    const project = (name,period,stack,description) => {
+      c.font="700 25px Arial, sans-serif";c.fillStyle=cream;c.fillText(name,100,y);
+      c.font="400 21px Arial, sans-serif";c.fillStyle=dim;c.textAlign="right";c.fillText(period,1500,y);c.textAlign="left";y+=34;
+      wrap(stack,110,1370,"500 21px Arial, sans-serif",gold,28);
+      wrap(description,110,1370,"400 22px Arial, sans-serif",cream,30);y+=13;
+    };
+    c.textAlign="center";c.font='600 55px "Cormorant Garamond", Georgia, serif';c.fillStyle=cream;c.fillText("SANA YASWANTH RAJ MOULI",800,y);y+=47;
+    c.font="700 28px Arial, sans-serif";c.fillStyle=gold;c.fillText("SOFTWARE ENGINEER  ·  AI & BACKEND",800,y);y+=39;
+    c.font="400 21px Arial, sans-serif";c.fillStyle=dim;c.fillText("Kakinada, India  ·  Open to relocate  ·  +91 6304464177",800,y);y+=31;
+    c.fillStyle=gold;c.fillText("yaswanthrajmouli14@gmail.com   ·   linkedin.com/in/yaswanthrajmouli   ·   github.com/yash249114",800,y);y+=31;c.textAlign="left";hr();
+    section("Profile");
+    wrap("Software engineer with 18+ months of startup experience in Next.js, TypeScript and Prisma-backed APIs. Built AI and backend systems end to end: a Go/FastAPI cash-flow platform (118x faster forecasts), an open-source multi-model coding agent (315/315 tests passing) and a real-time AI assessment platform. AWS Certified Cloud Practitioner.",100,1400,"400 23px Arial, sans-serif",cream,32);hr();
+    section("Skills");
+    wrap("LANGUAGES   Python · TypeScript/JavaScript · Go · SQL",100,1400,"600 22px Arial, sans-serif",cream,32);
+    wrap("BACKEND & DATA   FastAPI · Gin · Node.js · Prisma · REST APIs · PostgreSQL · MongoDB · Redis · WebSockets",100,1400,"600 22px Arial, sans-serif",cream,32);
+    wrap("FRONTEND   React · Next.js · Vite · Tailwind CSS · HTML/CSS",100,1400,"600 22px Arial, sans-serif",cream,32);
+    wrap("AI / LLM   ML classification · LLM integration · AI agents · model routing · OpenRouter · Ollama · Gemini · Groq · OpenAI APIs",100,1400,"600 22px Arial, sans-serif",cream,32);
+    wrap("TOOLS & CLOUD   Git · Docker · Docker Compose · Vitest · GitHub Actions · Linux · AWS · Vercel · Render · MongoDB Atlas",100,1400,"600 22px Arial, sans-serif",cream,32);hr();
+    section("Work Experience");
+    c.font="700 25px Arial, sans-serif";c.fillStyle=cream;c.fillText("Core Engineering Team Member · CraftoryHub (Startup)",100,y);
+    c.font="400 21px Arial, sans-serif";c.fillStyle=dim;c.textAlign="right";c.fillText("Apr 2025 – Present",1500,y);c.textAlign="left";y+=38;
+    bullet("Ship production features for CraftoryHub’s Next.js and TypeScript web application across frontend and server code.");
+    bullet("Implement backend APIs and database-backed workflows with Prisma, connecting the frontend to persistent data.");
+    bullet("Own deployments: configure environments, diagnose build failures and test changes before release.");hr();
+    section("Selected Projects");
+    project("FinFlow · AI Financial Intelligence Platform","Jan 2026 – Present","Go · Gin · FastAPI · Next.js · PostgreSQL · Redis · Docker","Turns raw bank transactions into categorized spend and cash-flow forecasts. A Redis cache cut forecast latency 118x (3,700 ms to 31 ms); all services run in Docker.");
+    project("Loom · Multi-Provider AI Coding Agent","Apr 2026 – Present","TypeScript · Node.js · Ink · OpenRouter · Ollama · Vite · Vitest","Open-source, local-first terminal coding agent with task-based model routing, tools, session persistence and safety controls. Its three-tier fallback keeps sessions alive through rate limits; v0.1 shipped with 315/315 tests passing and zero TypeScript errors.");
+    project("Albus · AI-Assisted Code Assessment Platform","Nov 2025 – Present","Python · FastAPI · React · Vite · MongoDB · WebSockets · OpenRouter","Programming assessments with automated LLM evaluation and real-time WebSocket feedback after each submission. Deployed across Render, Vercel and MongoDB Atlas.");
+    project("Indian Sign Language Translation · KL University Capstone","Team of 4","Python · Multilingual Translation · Piper · Kokoro · Semantic Video Search","Part of a four-person team building a ten-stage translation pipeline spanning multilingual translation, speech synthesis and semantic video search; presented in IEEE style.");hr();
+    section("Education");
+    wrap("B.Tech · Artificial Intelligence & Data Science · KL University, Vijayawada  |  Jul 2024 – May 2027  ·  CGPA 9.4/10",100,1400,"600 22px Arial, sans-serif",cream,32);
+    wrap("Diploma · Mechanical Engineering · Aditya Engineering College, Surampalem  |  Oct 2021 – Apr 2024  ·  87%",100,1400,"600 22px Arial, sans-serif",cream,32);hr();
+    section("Certifications & Achievements");
+    wrap("AWS Certified Cloud Practitioner · Amazon Web Services  |  Jun 2026 – Jun 2028",100,1400,"600 22px Arial, sans-serif",cream,32);
+    wrap("LeetCode · 222+ problems solved · 1,350+ contest rating · 200 Days Badge 2026",100,1400,"600 22px Arial, sans-serif",cream,32);
+    tBg.image=cv;tBg.needsUpdate=true;window.__resumeCardContentBottom=y;
+  }
   const fireDepth = await sampleDepth(at("fx.webp"), FIRE_BG[0], FIRE_BG[1]);
   const glb = { defines: { GLB_UV: "" } };
   const frameMat = mat(
@@ -7453,7 +7563,6 @@ function setupInput() {
   const el = renderer.domElement;
   const raycaster = new THREE12.Raycaster();
   const pointer = new THREE12.Vector2();
-  let resumePointerStart = null, resumeActionTimer = 0;
   const toN = (e) => ({
     x: THREE12.MathUtils.clamp((e.clientX / innerWidth - (state.cardCx ?? 0.5)) / 0.45, -1.3, 1.3),
     y: THREE12.MathUtils.clamp(-(e.clientY / innerHeight - (state.cardCy ?? 0.5)) / 0.5, -1.3, 1.3)
@@ -7488,7 +7597,6 @@ function setupInput() {
   });
   el.addEventListener("pointerdown", (e) => {
     if (e.button !== 0) return;
-    resumePointerStart = { x: e.clientX, y: e.clientY };
     state.drag = true;
     state.inertia = false;
     state.spin = -1;
@@ -7506,30 +7614,6 @@ function setupInput() {
     document.body.classList.remove("dragging");
     touch();
   };
-  el.addEventListener("pointerup", (e) => {
-    if (!window.__RESUME_CARD__ || !resumePointerStart) return;
-    const start = resumePointerStart; resumePointerStart = null;
-    if (Math.hypot(e.clientX - start.x, e.clientY - start.y) > 9 ) return;
-    pointer.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
-    raycaster.setFromCamera(pointer, camera);
-    const hit = raycaster.intersectObject(cardMeshes.back, false)[0];
-    if (!hit?.uv) return;
-    const u = 1 - hit.uv.x, v = hit.uv.y;
-    if (u < 0.16 || u > 0.84) return;
-    const action = v > 0.485 && v < 0.575 ? "return" : v > 0.585 && v < 0.675 ? "download" : null;
-    if (!action) return;
-    clearTimeout(resumeActionTimer);
-    resumeActionTimer = setTimeout(() => {
-      if (action === "return") window.top.location.href = "../index.html";
-      else {
-        const a = document.createElement("a");
-        a.href = "../downloads/Yashwanth_Raj_Mouli_Resume_Royal_Gold.pdf";
-        a.download = "Yashwanth_Raj_Mouli_Resume_Royal_Gold.pdf";
-        document.body.appendChild(a); a.click(); a.remove();
-      }
-    }, 280);
-  });
-  el.addEventListener("dblclick", () => clearTimeout(resumeActionTimer), true);
   el.addEventListener("pointerup", up);
   el.addEventListener("pointercancel", up);
   el.addEventListener("lostpointercapture", up);
@@ -7808,8 +7892,7 @@ function pose(rx, ry, t = 1.5, light = null, hover = 0) {
   animateBack(t);
   renderAll();
 }
-document.getElementById("resume-return")?.addEventListener("click",()=>{window.top.location.href="../index.html"});
-document.getElementById("resume-download")?.addEventListener("click",()=>{const a=document.createElement("a");a.href="../downloads/Yashwanth_Raj_Mouli_Resume_Royal_Gold.pdf";a.download="Yashwanth_Raj_Mouli_Resume_Royal_Gold.pdf";a.click()});
+document.getElementById("resume-return")?.addEventListener("click",()=>{window.top.location.href="../../index.html"});
 init().catch((err) => {
   console.error(err);
   const l = $("loading"), s = $("ld-stage");

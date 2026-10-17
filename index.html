@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sana Yaswanth Raj Mouli — Software Engineer & AI Portfolio</title>
 <meta name="description" content="Portfolio of Sana Yaswanth Raj Mouli — Software Engineer specializing in Next.js, TypeScript, Go, Python, FastAPI, and multi-model AI systems.">
+<script>if(new URLSearchParams(location.search).has('project-backdrop'))document.documentElement.classList.add('project-backdrop');</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2305070a'/%3E%3Ccircle cx='16' cy='17' r='8' fill='%23e0231c'/%3E%3Crect x='4' y='8' width='24' height='2.6' fill='%23dfe7e0'/%3E%3Crect x='7' y='13' width='18' height='2' fill='%23dfe7e0'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,6 +30,8 @@
   --ease-io:cubic-bezier(.65,0,.35,1);
 }
 *,*::before,*::after{box-sizing:border-box}
+.project-backdrop,.project-backdrop body{width:100%;height:100%;overflow:hidden}
+.project-backdrop body>*:not(#gl):not(#vignette):not(#grain){visibility:hidden!important;pointer-events:none!important}
 html{ -webkit-text-size-adjust:100%; scroll-behavior:auto; }
 body{
   margin:0; background:var(--ink); color:var(--bone);
@@ -395,8 +398,10 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   display:flex; align-items:flex-end; justify-content:space-between; gap:10px; }
 .card-lab b{ font-size:clamp(13px,1.15vw,17px); font-weight:400; letter-spacing:.02em; text-transform:uppercase; }
 .card-lab .jp{ font-size:11px; letter-spacing:.3em; color:rgba(223,231,224,.62); }
-.card-ar{ position:absolute; top:14px; right:14px; z-index:2; width:26px; height:26px;
+.card-ar{ position:absolute; top:14px; right:14px; z-index:3; width:34px; height:34px;
+  display:grid; place-items:center; border:1px solid rgba(223,231,224,.46); border-radius:50%; background:rgba(5,7,10,.52);
   opacity:0; transform:translate3d(-4px,4px,0); transition:.5s var(--ease-out); }
+.card-ar svg{width:14px;height:14px}
 .card:hover .card-ar{ opacity:1; transform:none; }
 .card-meta{ display:flex; justify-content:space-between; margin-top:12px;
   font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
@@ -1118,7 +1123,7 @@ body[data-layout-gallery="b"] .card:first-child .card-fr {
       <span class="mask-line"><span>AI Product</span></span>
       <span class="mask-line"><span>Engineer.</span></span>
     </h1>
-    <p class="hero-sub body" data-rv="up">Early-career software engineer (B.Tech in Artificial Intelligence &amp; Data Science, KL University, expected May 2027) building high-speed APIs, database-backed services, and LLM-powered applications in Next.js, TypeScript, Go, and Python.</p>
+    <p class="hero-sub body" data-rv="up">Software engineer with 18+ months of startup experience building AI and backend systems end to end. B.Tech in AI &amp; Data Science at KL University (CGPA 9.4/10, May 2027); AWS Certified Cloud Practitioner.</p>
     <div class="hero-links" data-rv="up">
       <a href="https://github.com/yash249114" target="_blank" rel="noopener noreferrer" data-cursor><span class="dot-sm"></span>GitHub</a>
       <a href="https://www.linkedin.com/in/yaswanthrajmouli/" target="_blank" rel="noopener noreferrer" data-cursor><span class="dot-sm"></span>LinkedIn</a>
@@ -1191,7 +1196,7 @@ body[data-layout-gallery="b"] .card:first-child .card-fr {
         <div class="project-shots" role="group" aria-label="FinFlow dashboard screenshots">
           <div class="project-shots-track"><img src="assets/projects/finflow-overview.webp" alt="FinFlow financial analytics dashboard" loading="lazy" decoding="async"><img src="assets/projects/finflow-transactions.webp" alt="FinFlow transactions dashboard" loading="lazy" decoding="async"></div>
         </div>
-        <span class="card-ar"><svg viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"/></svg></span>
+        <a class="card-ar" href="project.html?project=finflow" aria-label="Open FinFlow project details" data-cursor><svg viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"/></svg></a>
         <i class="glow" style="--gx:80.2%; --gy:23.9%; --gr:22%; --gt:6.1s; --gt2:9.7s; --gc1:rgba(255,142,108,.50); --gc2:rgba(212,56,38,.24)"></i>
         <div class="card-lab"><b>FinFlow · AI Financial Intelligence</b><span class="jp">参道</span></div>
       </div>
@@ -1210,7 +1215,7 @@ body[data-layout-gallery="b"] .card:first-child .card-fr {
         <div class="project-shots" role="group" aria-label="Loom dashboard screenshots">
           <div class="project-shots-track"><img src="assets/projects/loom-routing.webp" alt="Loom AI model providers and routing dashboard" loading="lazy" decoding="async"><img src="assets/projects/loom-workspace.webp" alt="Loom AI coding workspace" loading="lazy" decoding="async"></div>
         </div>
-        <span class="card-ar"><svg viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"/></svg></span>
+        <a class="card-ar" href="project.html?project=loom" aria-label="Open Loom project details" data-cursor><svg viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"/></svg></a>
         <i class="glow glow--flame" style="--gx:70.5%; --gy:47.2%; --gr:14%; --gt:3.7s; --gt2:5.3s; --gc1:rgba(255,198,124,.62); --gc2:rgba(226,118,40,.30)"></i>
         <div class="card-lab"><b>Loom · Multi-Provider AI Agent</b><span class="jp">灯籠</span></div>
       </div>
@@ -1229,7 +1234,7 @@ body[data-layout-gallery="b"] .card:first-child .card-fr {
         <div class="project-shots" role="group" aria-label="Albus dashboard screenshots">
           <div class="project-shots-track"><img src="assets/projects/albus-recruiter.webp" alt="Albus AI recruiter dashboard" loading="lazy" decoding="async"><img src="assets/projects/albus-assessment.webp" alt="Albus coding assessment dashboard" loading="lazy" decoding="async"></div>
         </div>
-        <span class="card-ar"><svg viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"/></svg></span>
+        <a class="card-ar" href="project.html?project=albus" aria-label="Open Albus project details" data-cursor><svg viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"/></svg></a>
         <i class="glow" style="--gx:48.0%; --gy:16.8%; --gr:20%; --gt:7.3s; --gt2:11.2s; --gc1:rgba(255,138,104,.52); --gc2:rgba(208,54,36,.24)"></i>
         <div class="card-lab"><b>Albus · AI Code Assessment</b><span class="jp">月影</span></div>
       </div>
@@ -4917,7 +4922,7 @@ function wireProjectModal() {
     {
       title: 'FinFlow — AI Financial Intelligence Platform',
       sub: 'Go · Gin · FastAPI · Next.js · PostgreSQL · Redis · Docker (Jan 2026 – Present)',
-      desc: 'Full-stack cash-flow forecasting platform combining a high-concurrency Go/Gin REST API, a Python/FastAPI ML classification microservice, and a responsive Next.js dashboard backed by PostgreSQL and Redis.',
+      desc: 'Turns raw bank transactions into categorized spend and cash-flow forecasts. Three services: a Go/Gin API, a Python/FastAPI ML service and a Next.js frontend, over PostgreSQL. A Redis cache cut forecast latency 118x (3,700 ms to 31 ms). All services run in Docker.',
       metrics: [
         ['118x', 'Latency Reduction'],
         ['31 ms', 'Cached Forecast API'],
@@ -4929,8 +4934,8 @@ function wireProjectModal() {
     },
     {
       title: 'Loom — Multi-Provider AI Coding Agent',
-      sub: 'TypeScript · Node.js · OpenRouter · Ollama · Vite · Vitest (Apr 2026 – Present)',
-      desc: 'Local-first, multi-model AI coding agent built in TypeScript and Node.js featuring dynamic model routing, sandboxed tool execution, persistent sessions, safety guardrails, and a 3-tier provider rate-limit fallback chain.',
+      sub: 'TypeScript · Node.js · Ink · OpenRouter · Ollama · Vite · Vitest (Apr 2026 – Present)',
+      desc: 'Open-source, local-first AI coding agent for the terminal. Routes each task to the best model across OpenRouter and Ollama. Has tool execution, session persistence and safety controls. A 3-tier fallback chain keeps sessions alive through provider rate limits. v0.1 shipped with 315/315 Vitest tests passing and zero TypeScript errors.',
       metrics: [
         ['315/315', 'Vitest Suite Passing'],
         ['3-Tier', 'Provider Fallback Chain'],
@@ -4942,8 +4947,8 @@ function wireProjectModal() {
     },
     {
       title: 'Albus — AI-Assisted Code Assessment Platform',
-      sub: 'Python · FastAPI · React · Vite · MongoDB · WebSockets (Nov 2025 – Present)',
-      desc: 'Real-time AI-assisted coding assessment platform delivering instant WebSocket streaming feedback after every submission and automated rubric evaluation via OpenRouter LLMs.',
+      sub: 'Python · FastAPI · React · Vite · MongoDB · WebSockets · OpenRouter (Nov 2025 – Present)',
+      desc: 'Runs programming assessments with automated, LLM-based evaluation via OpenRouter. Candidates get real-time WebSocket feedback right after each submission. Built on FastAPI, React/Vite and MongoDB. Deployed across Render, Vercel and MongoDB Atlas.',
       metrics: [
         ['Real-Time', 'WebSocket Feedback'],
         ['OpenRouter', 'LLM Code Evaluation'],
