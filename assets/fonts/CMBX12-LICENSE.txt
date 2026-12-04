@@ -1,0 +1,5 @@
+CMBX12.ttf is the unmodified Computer Modern Bold Extended 12 font from the
+BaKoMa TrueType distribution on CTAN.
+
+CTAN source directory: https://ctan.org/tex-archive/fonts/cm/ps-type1/bakoma/ttf/
+License: Knuth License — https://ctan.org/license/knuth?lang=en
