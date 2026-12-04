@@ -1,0 +1,13 @@
+@font-face {
+  font-family: "CMBX12";
+  src: url("cmbx12.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  font-family: "CMBX12", "Noto Serif JP", serif !important;
+}

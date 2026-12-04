@@ -8,8 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2305070a'/%3E%3Ccircle cx='16' cy='17' r='8' fill='%23e0231c'/%3E%3Crect x='4' y='8' width='24' height='2.6' fill='%23dfe7e0'/%3E%3Crect x='7' y='13' width='18' height='2' fill='%23dfe7e0'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&family=Onest:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&display=swap">
 <style>
 /* ============================================================= tokens */
 :root{
@@ -35,7 +34,7 @@
 html{ -webkit-text-size-adjust:100%; scroll-behavior:auto; }
 body{
   margin:0; background:var(--ink); color:var(--bone);
-  font-family:'Onest',system-ui,-apple-system,'Helvetica Neue',sans-serif;
+  font-family:'CMBX12',system-ui,-apple-system,'Helvetica Neue',sans-serif;
   font-weight:300; font-size:16px; line-height:1.6;
   -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
   overflow-x:hidden;
@@ -67,7 +66,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   font-size:10px; font-weight:500; letter-spacing:.22em; text-transform:uppercase;
   color:var(--bone-dim); text-shadow:0 1px 16px rgba(3,6,8,.9);
 }
-.jp{ font-family:'NotoJP','Onest',sans-serif; font-weight:400; }
+.jp{ font-family:'Noto Serif JP','CMBX12',sans-serif; font-weight:400; }
 h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 .display{
   text-transform:uppercase; line-height:1.055; letter-spacing:-.012em;
@@ -314,6 +313,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 .project-shots-track{ display:flex; width:200%; height:100%; animation:project-shot-slide 18s var(--ease-io) infinite alternate; }
 .project-shots img{ display:block; flex:0 0 50%; width:50%; height:100%; object-fit:cover; }
 @keyframes project-shot-slide{ from{ transform:translate3d(0,0,0); } to{ transform:translate3d(-50%,0,0); } }
+.project-fire{ position:absolute; inset:0; z-index:2; width:100%; height:100%; pointer-events:none; opacity:.42; mix-blend-mode:screen; }
 .card-fr::after{ content:''; position:absolute; inset:0;
   background:linear-gradient(transparent 46%, rgba(4,6,9,.80)); pointer-events:none; }
 /* The fabric overdraws its card by CL_BLEED on every side so the billow and
@@ -382,7 +382,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 .no-webgl .peek-fr{ background:linear-gradient(160deg,#162326,#0b1013 55%,#241010); }
 .no-webgl .word-fb{
   display:block; position:absolute; left:0; right:0; bottom:16%; z-index:1;
-  font-family:'Wordmark','Onest',sans-serif; font-weight:600; font-size:21.4vw; line-height:.78;
+  font-family:'CMBX12','Noto Serif JP',serif; font-weight:600; font-size:21.4vw; line-height:.78;
   letter-spacing:.052em; text-align:center; pointer-events:none;
   background:linear-gradient(#e2ece5, #97a89c); -webkit-background-clip:text; background-clip:text;
   color:transparent;
@@ -403,6 +403,12 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   opacity:0; transform:translate3d(-4px,4px,0); transition:.5s var(--ease-out); }
 .card-ar svg{width:14px;height:14px}
 .card:hover .card-ar{ opacity:1; transform:none; }
+.card-ar:focus-visible{opacity:1;transform:none;outline:2px solid var(--bone);outline-offset:4px}
+.card-links button.preview-btn.shader-project-link{position:relative;display:inline-flex;flex:0 0 264px;width:264px;height:78px;align-items:center;justify-content:center;overflow:hidden;padding:0;border:0;border-radius:24px;background:#121316;color:var(--bone);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.card-links button.preview-btn.shader-project-link:hover{color:var(--bone);border:0}
+.card-links .shader-project-fallback{font:500 11px/1 'CMBX12','Noto Serif JP',serif;letter-spacing:.16em}
+.shader-project-frame{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;border-radius:24px;background:#121316}
+.shader-project-ready .shader-project-fallback{visibility:hidden}
 .card-meta{ display:flex; justify-content:space-between; margin-top:12px;
   font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
 
@@ -425,7 +431,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 .les .k{ font-size:11px; letter-spacing:.16em; color:var(--muted); font-variant-numeric:tabular-nums; transition:color .4s; }
 .les:hover .k{ color:var(--vermilion); }
 .les h3{ font-size:clamp(16px,1.5vw,23px); font-weight:400; letter-spacing:-.005em; }
-.les h3 em{ font-style:normal; font-family:'NotoJP',sans-serif; font-size:.72em; color:var(--muted); margin-left:12px; letter-spacing:.24em; }
+.les h3 em{ font-style:normal; font-family:'Noto Serif JP',sans-serif; font-size:.72em; color:var(--muted); margin-left:12px; letter-spacing:.24em; }
 .les p{ margin:0; font-size:13px; line-height:1.6; color:#909b95; text-shadow:0 1px 16px rgba(3,6,8,.92); }
 .les .t{ text-align:right; font-size:11px; letter-spacing:.14em; color:#8b958f; font-variant-numeric:tabular-nums; text-shadow:0 1px 16px rgba(3,6,8,.92); }
 .les .bar{ position:absolute; left:0; bottom:-1px; height:1px; width:100%; background:var(--vermilion);
@@ -454,7 +460,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 .connect-form .connect-message,.connect-form .connect-actions,.connect-form .connect-status{ grid-column:1/-1; }
 .connect-form input,.connect-form textarea{
   width:100%; border:1px solid var(--line); border-radius:2px; background:rgba(5,7,10,.62); color:var(--bone);
-  padding:11px 12px; font:300 14px/1.5 'Onest',system-ui,sans-serif; letter-spacing:normal; text-transform:none; outline:none;
+  padding:11px 12px; font:300 14px/1.5 'CMBX12',system-ui,sans-serif; letter-spacing:normal; text-transform:none; outline:none;
 }
 .connect-form textarea{ min-height:112px; resize:vertical; }
 .connect-form input:focus,.connect-form textarea:focus{ border-color:rgba(224,35,28,.8); }
@@ -923,11 +929,11 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
   --vermilion: #e0231c;
   --ember: #ff5a3c;
 }
-body { font-family: 'Onest', system-ui, -apple-system, 'Helvetica Neue', sans-serif; }
+body { font-family: 'CMBX12', system-ui, -apple-system, 'Helvetica Neue', sans-serif; }
 body, .body, .body-lg, .num { font-weight: 300; }
-.jp { font-family: 'Noto Serif JP', 'Onest', serif; font-weight: 400; }
+.jp { font-family: 'Noto Serif JP', 'CMBX12', serif; font-weight: 400; }
 h1:not(.jp), h2:not(.jp), h3:not(.jp), .display:not(.jp) {
-  font-family: 'Onest', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+  font-family: 'CMBX12', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
   font-weight: 400;
 }
 .display { letter-spacing: -0.012em; }
@@ -1014,7 +1020,7 @@ body[data-layout-gallery="b"] .card:first-child .card-fr {
   color: var(--ember); border-color: var(--ember);
 }
 .no-webgl .word-fb {
-  font-family: 'Onest', sans-serif; font-weight: 700;
+  font-family: 'CMBX12', sans-serif; font-weight: 700;
 }
 
 /* Interactive Project Preview Modal */
@@ -1061,10 +1067,11 @@ body[data-layout-gallery="b"] .card:first-child .card-fr {
 .proj-metric span { font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
 .proj-arch {
   padding: 16px; border: 1px solid var(--line-soft); background: rgba(5,7,10,.9);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: "CMBX12", "Noto Serif JP", serif;
   font-size: 12px; line-height: 1.6; color: #b4bfb7; margin: 16px 0; overflow-x: auto;
 }
 </style>
+<link rel="stylesheet" href="assets/fonts/cmbx12.css">
 </head>
 <body data-layout-hero="b" data-layout-story="b" data-layout-gallery="b"
       data-layout-curriculum="b" data-layout-closing="b" data-layout-footer="b">
@@ -1193,6 +1200,7 @@ body[data-layout-gallery="b"] .card:first-child .card-fr {
   <div class="cards" id="cards">
     <article class="card" data-rv="up" data-view="0" data-cursor>
       <div class="card-fr" data-frame>
+        <canvas class="project-fire" data-fire-field="card" aria-hidden="true"></canvas>
         <div class="project-shots" role="group" aria-label="FinFlow dashboard screenshots">
           <div class="project-shots-track"><img src="assets/projects/finflow-overview.webp" alt="FinFlow financial analytics dashboard" loading="lazy" decoding="async"><img src="assets/projects/finflow-transactions.webp" alt="FinFlow transactions dashboard" loading="lazy" decoding="async"></div>
         </div>
@@ -1206,12 +1214,13 @@ body[data-layout-gallery="b"] .card:first-child .card-fr {
         <div class="card-links">
           <a href="https://github.com/yash249114/finflow" target="_blank" rel="noopener noreferrer" data-cursor>GitHub Repo ↗</a>
           <a href="https://finflow-3js0lbb1a-yash249114s-projects.vercel.app" target="_blank" rel="noopener noreferrer" data-cursor>Live Platform ↗</a>
-          <button type="button" class="preview-btn" data-open-preview="0" data-cursor>Interactive Spec ↗</button>
+          <button type="button" class="preview-btn shader-project-link" aria-label="Open FinFlow interactive project specification" data-project-shader="finflow" data-open-preview="0" data-cursor><span class="shader-project-fallback">Interactive Spec ↗</span></button>
         </div>
       </div>
     </article>
     <article class="card" data-rv="up" data-view="1" data-cursor>
       <div class="card-fr" data-frame>
+        <canvas class="project-fire" data-fire-field="card" aria-hidden="true"></canvas>
         <div class="project-shots" role="group" aria-label="Loom dashboard screenshots">
           <div class="project-shots-track"><img src="assets/projects/loom-routing.webp" alt="Loom AI model providers and routing dashboard" loading="lazy" decoding="async"><img src="assets/projects/loom-workspace.webp" alt="Loom AI coding workspace" loading="lazy" decoding="async"></div>
         </div>
@@ -1225,12 +1234,13 @@ body[data-layout-gallery="b"] .card:first-child .card-fr {
         <div class="card-links">
           <a href="https://github.com/yash249114/loom" target="_blank" rel="noopener noreferrer" data-cursor>GitHub Repo ↗</a>
           <a href="https://loom-agent.vercel.app" target="_blank" rel="noopener noreferrer" data-cursor>Live Agent ↗</a>
-          <button type="button" class="preview-btn" data-open-preview="1" data-cursor>Interactive Spec ↗</button>
+          <button type="button" class="preview-btn shader-project-link" aria-label="Open Loom interactive project specification" data-project-shader="loom" data-open-preview="1" data-cursor><span class="shader-project-fallback">Interactive Spec ↗</span></button>
         </div>
       </div>
     </article>
     <article class="card" data-rv="up" data-view="2" data-cursor>
       <div class="card-fr" data-frame>
+        <canvas class="project-fire" data-fire-field="card" aria-hidden="true"></canvas>
         <div class="project-shots" role="group" aria-label="Albus dashboard screenshots">
           <div class="project-shots-track"><img src="assets/projects/albus-recruiter.webp" alt="Albus AI recruiter dashboard" loading="lazy" decoding="async"><img src="assets/projects/albus-assessment.webp" alt="Albus coding assessment dashboard" loading="lazy" decoding="async"></div>
         </div>
@@ -1244,7 +1254,7 @@ body[data-layout-gallery="b"] .card:first-child .card-fr {
         <div class="card-links">
           <a href="https://github.com/yash249114/ai-proctoring-platform" target="_blank" rel="noopener noreferrer" data-cursor>GitHub Repo ↗</a>
           <a href="https://ai-proctoring-platform.vercel.app/" target="_blank" rel="noopener noreferrer" data-cursor>Live App ↗</a>
-          <button type="button" class="preview-btn" data-open-preview="2" data-cursor>Interactive Spec ↗</button>
+          <button type="button" class="preview-btn shader-project-link" aria-label="Open Albus interactive project specification" data-project-shader="albus" data-open-preview="2" data-cursor><span class="shader-project-fallback">Interactive Spec ↗</span></button>
         </div>
       </div>
     </article>
@@ -3197,7 +3207,7 @@ function buildWordmark() {
      edge while the caps come back down to the height of the headline block. */
   const SZ = 320, TRACK = .40, PAD = 26;
   const m = cvs(4, 4).getContext('2d');
-  m.font = '700 ' + SZ + 'px Onest, Wordmark, sans-serif';
+  m.font = '700 ' + SZ + 'px CMBX12, Noto Serif JP, serif';
   m.textBaseline = 'alphabetic'; m.textAlign = 'left';
   const word = 'YASH', gl = [];
   let pen = 0, ascMax = 0, descMax = 0, xMin = 1e9, xMax = -1e9;
@@ -3215,7 +3225,7 @@ function buildWordmark() {
   gl.forEach((g, i) => {
     const cw = Math.ceil(g.l + g.r) + PAD * 2, chh = Math.ceil(g.asc + g.desc) + PAD * 2;
     const c = cvs(cw, chh), x = c.getContext('2d');
-    x.font = '700 ' + SZ + 'px Onest, Wordmark, sans-serif';
+    x.font = '700 ' + SZ + 'px CMBX12, Noto Serif JP, serif';
     x.textBaseline = 'alphabetic'; x.textAlign = 'left';
     /* the vertical wash is baked per glyph so the whole word shares one ramp */
     const gy0 = PAD + g.asc - ascMax, gy1 = PAD + g.asc + descMax * .4;
@@ -5103,5 +5113,7 @@ else addEventListener('DOMContentLoaded', boot);
   });
 })();
 </script>
+<script src="src/shaders/ignition-project-buttons.js" defer></script>
+<script src="src/shaders/project-fire.js" defer></script>
 </body>
 </html>
